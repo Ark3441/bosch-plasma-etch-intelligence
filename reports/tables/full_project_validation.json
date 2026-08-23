@@ -1,0 +1,116 @@
+{
+  "status": "PASS",
+  "checks": {
+    "core_raw_md5_all_pass": true,
+    "optional_2024_07_09_oes_md5_pass": true,
+    "notebook_count_is_13": true,
+    "all_notebooks_execution_pass": true,
+    "no_notebook_error_outputs": true,
+    "wafer_kpi_rows_is_88": true,
+    "modeling_rows_is_88": true,
+    "cycle_groups_is_96": true,
+    "all_cycle_quality_pass": true,
+    "cycle_period_all_6s": true,
+    "four_model_targets_compared": true,
+    "oes_prototype_pass": true,
+    "oes_prototype_shape_verified": true,
+    "selected_metrics_all_match": true,
+    "streamlit_app_present": true,
+    "tagged_model_files_is_8": true
+  },
+  "raw_md5": {
+    "Readme.pdf": true,
+    "Wafer_layout.pdf": true,
+    "Lot_status.xlsx": true,
+    "Si_Oxide_etch_89_points.csv": true,
+    "Si_Oxide_etch_9_points.csv": true,
+    "Dictionary_process.nc": true,
+    "Process_data.nc": true,
+    "Dictionary_OES.nc": true
+  },
+  "selected_metric_checks": {
+    "mean_si_etch_um": true,
+    "mean_oxide_etch_um": true,
+    "selectivity_ratio_of_means": true,
+    "center_minus_edge_si_um": true,
+    "left_minus_right_si_um": true,
+    "top_minus_bottom_si_um": true
+  },
+  "notebooks": [
+    {
+      "notebook": "01_data_inventory.ipynb",
+      "execution_status": "PASS",
+      "error_outputs": 0
+    },
+    {
+      "notebook": "02_measurement_cleaning.ipynb",
+      "execution_status": "PASS",
+      "error_outputs": 0
+    },
+    {
+      "notebook": "03_wafer_map_eda.ipynb",
+      "execution_status": "PASS",
+      "error_outputs": 0
+    },
+    {
+      "notebook": "04_spatial_kpi_engineering.ipynb",
+      "execution_status": "PASS",
+      "error_outputs": 0
+    },
+    {
+      "notebook": "05_process_data_decoding.ipynb",
+      "execution_status": "PASS",
+      "error_outputs": 0
+    },
+    {
+      "notebook": "06_cycle_segmentation.ipynb",
+      "execution_status": "PASS",
+      "error_outputs": 0
+    },
+    {
+      "notebook": "07_process_cycle_feature_engineering.ipynb",
+      "execution_status": "PASS",
+      "error_outputs": 0
+    },
+    {
+      "notebook": "08_oes_decoding.ipynb",
+      "execution_status": "PASS",
+      "error_outputs": 0
+    },
+    {
+      "notebook": "09_oes_feature_engineering.ipynb",
+      "execution_status": "PASS",
+      "error_outputs": 0
+    },
+    {
+      "notebook": "10_modeling_table.ipynb",
+      "execution_status": "PASS",
+      "error_outputs": 0
+    },
+    {
+      "notebook": "11_model_training.ipynb",
+      "execution_status": "PASS",
+      "error_outputs": 0
+    },
+    {
+      "notebook": "12_anomaly_root_cause.ipynb",
+      "execution_status": "PASS",
+      "error_outputs": 0
+    },
+    {
+      "notebook": "13_dashboard_handoff.ipynb",
+      "execution_status": "PASS",
+      "error_outputs": 0
+    }
+  ],
+  "cycle_edge_distribution": {
+    "gas4": {
+      "98": 3,
+      "99": 93
+    },
+    "pressure": {
+      "99": 24,
+      "100": 72
+    }
+  }
+}

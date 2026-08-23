@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "process_groups": 96,
+  "estimated_period_s_unique": [
+    6.0
+  ],
+  "gas4_edge_count_distribution": {
+    "98": 3,
+    "99": 93
+  },
+  "pressure_peak_count_distribution": {
+    "99": 24,
+    "100": 72
+  },
+  "cycles_included_distribution": {
+    "98": 3,
+    "99": 83,
+    "100": 10
+  },
+  "quality_pass_groups": 96,
+  "selected_wafer": {
+    "wafer_id": "2024-07-09_02",
+    "group_name": "Day_2024_07_09_Wafer_02",
+    "expected_cycle_count": 100,
+    "cycles_with_samples": 100,
+    "cycles_included_for_features": 99,
+    "estimated_period_s": 6.0,
+    "grid_start_s": 38.020280121745856,
+    "grid_end_s": 638.0202801217458,
+    "rf_active_start_s": 43.4000000953674,
+    "rf_active_end_s": 638.400000095367,
+    "rf_active_duration_s": 594.9999999999995,
+    "gas4_rising_edges_in_grid": 99,
+    "pressure_peaks_in_grid": 99,
+    "pressure_interval_mad_s": 0.0,
+    "cycle_detection_quality_pass": true,
+    "boundary_method": "100-cycle reference grid; Gas4 phase alignment; partial RF boundary cycles excluded from features"
+  }
+}

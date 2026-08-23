@@ -1,0 +1,3 @@
+dataset,rows,identified_wafers,rows_per_identified_wafer,missing_identifier_rows,missing_measurement_cells
+89-point,7832,88,89,0,157
+9-point,684,75,9,9,27

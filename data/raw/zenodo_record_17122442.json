@@ -1,0 +1,309 @@
+{
+  "created": "2025-09-16T09:57:14.571061+00:00",
+  "modified": "2025-09-16T09:57:15.873218+00:00",
+  "id": 17122442,
+  "conceptrecid": "17122441",
+  "doi": "10.5281/zenodo.17122442",
+  "conceptdoi": "10.5281/zenodo.17122441",
+  "doi_url": "https://doi.org/10.5281/zenodo.17122442",
+  "metadata": {
+    "title": "A Multi-Model Dataset for BOSCH Plasma-Etching: Optical Emission Spectra, Process Parameters, and Wafer Measurements for Data-Driven Plasma Modeling",
+    "doi": "10.5281/zenodo.17122442",
+    "publication_date": "2025-09-15",
+    "description": "<p>This dataset provides a comprehensive collection of process and measurement data from BOSCH plasma etching experiments conducted at the Center for Microtechnologies (ZFM), Chemnitz, Germany. The experiments were designed to investigate the influence of conditioning on chamber states and process outcomes. While the effect of different conditioning steps (O₂ plasma, O₂/SF₆ plasma, repeated once, three times, or nine times on chuck, Si, and SiO₂ wafers) remained inconclusive, the resulting dataset is uniquely rich and valuable for data-driven modeling.</p>\n<p>The dataset includes three major components:</p>\n<ul>\n<li>\n<p><strong>Optical Emission Spectroscopy (OES):</strong> High-resolution plasma spectra recorded in situ (185&ndash;884 nm, 3648 channels, 25 Hz).</p>\n</li>\n<li>\n<p><strong>Process Parameters:</strong> 31 machine parameters recorded at 5 Hz.</p>\n</li>\n<li>\n<p><strong>Wafer Measurements:</strong> Pre- and post-etch oxide thickness and step heights measured at 9 and 89 spatial points, enabling characterization of etch depth, selectivity, and post-etch uniformity.</p>\n</li>\n</ul>\n<p>Data is stored in NetCDF format with shared dictionaries for efficient compression and easy decoding. Additional CSV files provide wafer-level measurement results, while documentation and example Python scripts demonstrate how to access and process the data.</p>\n<p>This dataset is intended as a resource for both machine learning engineers and process experts. It enables studies of plasma cycle structures, development of predictive models for etch depth and uniformity, and exploration of data-driven approaches to etch process control.</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Sayyed, Mudassir Ali",
+        "affiliation": "Chemnitz University of Technology",
+        "orcid": "0000-0003-3397-3581"
+      },
+      {
+        "name": "Seifert, Tom",
+        "affiliation": "Chemnitz University of Technology",
+        "orcid": "0009-0008-9611-3865"
+      },
+      {
+        "name": "Zieger, Stephan",
+        "affiliation": "Chemnitz University of Technology",
+        "orcid": "0009-0006-4446-2604"
+      },
+      {
+        "name": "Schwarzenberg, Simeon",
+        "affiliation": "Chemnitz University of Technology",
+        "orcid": "0009-0003-9985-7273"
+      },
+      {
+        "name": "Deshmukh, Aditya",
+        "affiliation": "Fraunhofer Institute for Electronic Nano Systems",
+        "orcid": "0009-0005-1041-3321"
+      },
+      {
+        "name": "Haase, Micha",
+        "affiliation": "Chemnitz University of Technology",
+        "orcid": "0000-0002-6333-2390"
+      },
+      {
+        "name": "Langer, Jan",
+        "affiliation": "Fraunhofer Institute for Electronic Nano Systems",
+        "orcid": "0000-0001-5462-954X"
+      }
+    ],
+    "keywords": [
+      "BOSCH Etching",
+      "Etch Process Control",
+      "Etch depth Prediction",
+      "OES data",
+      "Process data",
+      "Data driven plasma modeling"
+    ],
+    "resource_type": {
+      "title": "Dataset",
+      "type": "dataset"
+    },
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "relations": {
+      "version": [
+        {
+          "index": 0,
+          "is_last": true,
+          "parent": {
+            "pid_type": "recid",
+            "pid_value": "17122441"
+          }
+        }
+      ]
+    }
+  },
+  "title": "A Multi-Model Dataset for BOSCH Plasma-Etching: Optical Emission Spectra, Process Parameters, and Wafer Measurements for Data-Driven Plasma Modeling",
+  "links": {
+    "self": "https://zenodo.org/api/records/17122442",
+    "self_html": "https://zenodo.org/records/17122442",
+    "preview_html": "https://zenodo.org/records/17122442?preview=1",
+    "doi": "https://doi.org/10.5281/zenodo.17122442",
+    "self_doi": "https://doi.org/10.5281/zenodo.17122442",
+    "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.17122442",
+    "reserve_doi": "https://zenodo.org/api/records/17122442/draft/pids/doi",
+    "parent": "https://zenodo.org/api/records/17122441",
+    "parent_html": "https://zenodo.org/records/17122441",
+    "parent_doi": "https://doi.org/10.5281/zenodo.17122441",
+    "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.17122441",
+    "self_iiif_manifest": "https://zenodo.org/api/iiif/record:17122442/manifest",
+    "self_iiif_sequence": "https://zenodo.org/api/iiif/record:17122442/sequence/default",
+    "files": "https://zenodo.org/api/records/17122442/files",
+    "media_files": "https://zenodo.org/api/records/17122442/media-files",
+    "thumbnails": {
+      "10": "https://zenodo.org/api/iiif/record:17122442:Readme.pdf/full/%5E10,/0/default.jpg",
+      "50": "https://zenodo.org/api/iiif/record:17122442:Readme.pdf/full/%5E50,/0/default.jpg",
+      "100": "https://zenodo.org/api/iiif/record:17122442:Readme.pdf/full/%5E100,/0/default.jpg",
+      "250": "https://zenodo.org/api/iiif/record:17122442:Readme.pdf/full/%5E250,/0/default.jpg",
+      "750": "https://zenodo.org/api/iiif/record:17122442:Readme.pdf/full/%5E750,/0/default.jpg",
+      "1200": "https://zenodo.org/api/iiif/record:17122442:Readme.pdf/full/%5E1200,/0/default.jpg"
+    },
+    "archive": "https://zenodo.org/api/records/17122442/files-archive",
+    "archive_media": "https://zenodo.org/api/records/17122442/media-files-archive",
+    "latest": "https://zenodo.org/api/records/17122442/versions/latest",
+    "latest_html": "https://zenodo.org/records/17122442/latest",
+    "versions": "https://zenodo.org/api/records/17122442/versions",
+    "draft": "https://zenodo.org/api/records/17122442/draft",
+    "access_links": "https://zenodo.org/api/records/17122442/access/links",
+    "access_grants": "https://zenodo.org/api/records/17122442/access/grants",
+    "access_users": "https://zenodo.org/api/records/17122442/access/users",
+    "access_request": "https://zenodo.org/api/records/17122442/access/request",
+    "access": "https://zenodo.org/api/records/17122442/access",
+    "communities": "https://zenodo.org/api/records/17122442/communities",
+    "communities-suggestions": "https://zenodo.org/api/records/17122442/communities-suggestions",
+    "request_deletion": "https://zenodo.org/api/records/17122442/request-deletion",
+    "file_modification": "https://zenodo.org/api/records/17122442/file-modification",
+    "quota_increase": "https://zenodo.org/api/records/17122442/quota-increase",
+    "requests": "https://zenodo.org/api/records/17122442/requests"
+  },
+  "updated": "2025-09-16T09:57:15.873218+00:00",
+  "recid": "17122442",
+  "revision": 4,
+  "files": [
+    {
+      "id": "5ac60e32-858a-4f0b-832d-655c5026de8c",
+      "key": "Day_2024_08_07.nc",
+      "size": 823268300,
+      "checksum": "md5:a9e989c84ba2c29aecc6de7f3410f60c",
+      "links": {
+        "self": "https://zenodo.org/api/records/17122442/files/Day_2024_08_07.nc/content"
+      }
+    },
+    {
+      "id": "6546bd3b-4eca-4c66-87d3-3b2971fc4890",
+      "key": "Day_2024_07_05.nc",
+      "size": 833563333,
+      "checksum": "md5:fe2a0432b433daf0bdf9745b877b879b",
+      "links": {
+        "self": "https://zenodo.org/api/records/17122442/files/Day_2024_07_05.nc/content"
+      }
+    },
+    {
+      "id": "c07a9b8c-3b5b-45a8-989e-78e430d365c4",
+      "key": "Readme.pdf",
+      "size": 359703,
+      "checksum": "md5:f9a9bd323bd9e227a486249a631e8468",
+      "links": {
+        "self": "https://zenodo.org/api/records/17122442/files/Readme.pdf/content"
+      }
+    },
+    {
+      "id": "b424abca-6aa4-4232-aa2f-1c49b72c5903",
+      "key": "Dictionary_process.nc",
+      "size": 88084,
+      "checksum": "md5:0dde5a3a913eb1fa8512ef2f8748fb34",
+      "links": {
+        "self": "https://zenodo.org/api/records/17122442/files/Dictionary_process.nc/content"
+      }
+    },
+    {
+      "id": "0ed4fa6e-66a5-487a-9ae0-4b54d82c5c90",
+      "key": "Day_2024_07_02.nc",
+      "size": 829417369,
+      "checksum": "md5:28f96ab71714e070af1b2ccddb952b60",
+      "links": {
+        "self": "https://zenodo.org/api/records/17122442/files/Day_2024_07_02.nc/content"
+      }
+    },
+    {
+      "id": "56ba48b4-937d-4558-bf53-8c795df4772a",
+      "key": "Day_2024_08_22.nc",
+      "size": 817952035,
+      "checksum": "md5:e63c41f3560914e9a1fa9c388314b3a5",
+      "links": {
+        "self": "https://zenodo.org/api/records/17122442/files/Day_2024_08_22.nc/content"
+      }
+    },
+    {
+      "id": "d19306c6-ab96-42fe-80d2-11503564492c",
+      "key": "Process_data.nc",
+      "size": 8819467,
+      "checksum": "md5:4567d24ec2125102a2e5129203ba31fa",
+      "links": {
+        "self": "https://zenodo.org/api/records/17122442/files/Process_data.nc/content"
+      }
+    },
+    {
+      "id": "7fdfedcf-e29a-4bfa-be1d-ebdbf62f07cb",
+      "key": "Wafer_layout.pdf",
+      "size": 25434,
+      "checksum": "md5:9bb916f316fadb02caad704f7cb2f09d",
+      "links": {
+        "self": "https://zenodo.org/api/records/17122442/files/Wafer_layout.pdf/content"
+      }
+    },
+    {
+      "id": "28ce1195-1ae8-4f96-a1c7-dd25f485811a",
+      "key": "Day_2024_07_19.nc",
+      "size": 832144108,
+      "checksum": "md5:dd631872ca55ca28965e464fe81f13f2",
+      "links": {
+        "self": "https://zenodo.org/api/records/17122442/files/Day_2024_07_19.nc/content"
+      }
+    },
+    {
+      "id": "ba147c51-8b14-495e-875e-12e56550cb8f",
+      "key": "Si_Oxide_etch_89_points.csv",
+      "size": 647752,
+      "checksum": "md5:446e75b040eea37b634eeb8f763a62fc",
+      "links": {
+        "self": "https://zenodo.org/api/records/17122442/files/Si_Oxide_etch_89_points.csv/content"
+      }
+    },
+    {
+      "id": "71f7127e-a693-4df8-a350-8e3dee23511f",
+      "key": "Si_Oxide_etch_9_points.csv",
+      "size": 46954,
+      "checksum": "md5:78515caf25e29e558e1859b92f8a4827",
+      "links": {
+        "self": "https://zenodo.org/api/records/17122442/files/Si_Oxide_etch_9_points.csv/content"
+      }
+    },
+    {
+      "id": "e8eedaae-6472-4f85-995f-8b7e55e893e0",
+      "key": "Lot_status.xlsx",
+      "size": 11954,
+      "checksum": "md5:339beca13f321dc3af244bf2d2ce284c",
+      "links": {
+        "self": "https://zenodo.org/api/records/17122442/files/Lot_status.xlsx/content"
+      }
+    },
+    {
+      "id": "f765ad9e-bbea-4c34-8847-576dd5443649",
+      "key": "Day_2024_08_01.nc",
+      "size": 832648412,
+      "checksum": "md5:3a2f4efc1ee23fb09dbe1b920c1913ae",
+      "links": {
+        "self": "https://zenodo.org/api/records/17122442/files/Day_2024_08_01.nc/content"
+      }
+    },
+    {
+      "id": "7357039e-9c91-48f5-bc34-a96d7701243e",
+      "key": "Day_2024_08_21.nc",
+      "size": 816255663,
+      "checksum": "md5:aeee1ee145575633b599a71c2622bb3a",
+      "links": {
+        "self": "https://zenodo.org/api/records/17122442/files/Day_2024_08_21.nc/content"
+      }
+    },
+    {
+      "id": "5519f46b-fd9a-4f6f-a05a-df33f7f321af",
+      "key": "Day_2024_07_11.nc",
+      "size": 824221762,
+      "checksum": "md5:a32f4406f243d267a430fc9a3624ee28",
+      "links": {
+        "self": "https://zenodo.org/api/records/17122442/files/Day_2024_07_11.nc/content"
+      }
+    },
+    {
+      "id": "e6c412c0-6a32-4e8d-a39c-8070d18ee62c",
+      "key": "Day_2024_07_09.nc",
+      "size": 817503133,
+      "checksum": "md5:1632b5b67f52cc8e8a53191777a330b7",
+      "links": {
+        "self": "https://zenodo.org/api/records/17122442/files/Day_2024_07_09.nc/content"
+      }
+    },
+    {
+      "id": "469b2e85-b681-40cd-b8b8-0009c45ad050",
+      "key": "Day_2024_08_05.nc",
+      "size": 476308655,
+      "checksum": "md5:4d13022c1817334dd02ffdfa936c4469",
+      "links": {
+        "self": "https://zenodo.org/api/records/17122442/files/Day_2024_08_05.nc/content"
+      }
+    },
+    {
+      "id": "12a10c56-8bc3-4173-9b23-51ec96bf8559",
+      "key": "Dictionary_OES.nc",
+      "size": 89920,
+      "checksum": "md5:e7979670371604ff6f46d75dc3221cb0",
+      "links": {
+        "self": "https://zenodo.org/api/records/17122442/files/Dictionary_OES.nc/content"
+      }
+    }
+  ],
+  "swh": {},
+  "owners": [
+    {
+      "id": "1405900"
+    }
+  ],
+  "status": "published",
+  "stats": {
+    "downloads": 6715,
+    "unique_downloads": 5328,
+    "views": 1856,
+    "unique_views": 1601,
+    "version_downloads": 6715,
+    "version_unique_downloads": 5328,
+    "version_unique_views": 1601,
+    "version_views": 1856
+  },
+  "state": "done",
+  "submitted": true
+}

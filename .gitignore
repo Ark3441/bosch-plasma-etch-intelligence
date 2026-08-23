@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.matplotlib/
+data/raw/*.part
+data/raw/Day_*.nc
+models/*.joblib
+models/*.pkl

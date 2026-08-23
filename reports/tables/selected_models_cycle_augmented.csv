@@ -1,0 +1,5 @@
+target,selected_model,oof_mae,oof_r2,final_inner_params,model_file
+mean_si_etch_um,ridge,0.133463083594562,0.7483023118136136,"{""model__alpha"": 100.0}",mean_si_etch_um__ridge__process_aggregate_plus_cycle.joblib
+selectivity_ratio_of_means,ridge,2.9334041128645443,0.3891841232501217,"{""model__alpha"": 100.0}",selectivity_ratio_of_means__ridge__process_aggregate_plus_cycle.joblib
+cv_si_nonuniformity_pct,random_forest,0.0909149299997452,0.4653704072168011,{},cv_si_nonuniformity_pct__random_forest__process_aggregate_plus_cycle.joblib
+center_minus_edge_si_um,ridge,0.094854287420463,0.6228556217784025,"{""model__alpha"": 100.0}",center_minus_edge_si_um__ridge__process_aggregate_plus_cycle.joblib

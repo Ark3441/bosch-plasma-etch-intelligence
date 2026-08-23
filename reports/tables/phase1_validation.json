@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "selected_wafer": "2024-07-09_02",
+  "measurement_89_rows": 7832,
+  "measurement_89_wafers": 88,
+  "measurement_9_rows": 684,
+  "measurement_9_identified_wafers": 75,
+  "measurement_9_orphan_rows": 9,
+  "original_postoxide_missing_points": 157,
+  "process_groups": 96,
+  "process_schema_counts": {
+    "31": 86,
+    "44": 10
+  },
+  "process_common_features": 31,
+  "modeling_rows": 88,
+  "selected_metrics": {
+    "mean_si_etch_um": 43.90555393258427,
+    "mean_oxide_etch_um": 0.6032920311348315,
+    "selectivity_ratio_of_means": 72.77661839821597,
+    "center_minus_edge_si_um": -4.621143181818184,
+    "left_minus_right_si_um": 0.46992051282052927,
+    "top_minus_bottom_si_um": -1.2312615384615313
+  }
+}

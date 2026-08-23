@@ -1,0 +1,7 @@
+{
+  "status": "MANIFEST_ONLY",
+  "available_day_files": 0,
+  "total_day_files": 10,
+  "total_download_size_gib": 7.360505657270551,
+  "message": "Run download_core_data.py --oes-day YYYY-MM-DD or --all-oes, then rerun."
+}

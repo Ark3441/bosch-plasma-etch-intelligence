@@ -1,0 +1,11 @@
+pandas>=2.2
+numpy>=2.0
+scipy>=1.14
+matplotlib>=3.8
+scikit-learn>=1.5
+joblib>=1.4
+netCDF4>=1.7
+openpyxl>=3.1
+jupyterlab>=4.2
+streamlit>=1.38
+plotly>=5.24

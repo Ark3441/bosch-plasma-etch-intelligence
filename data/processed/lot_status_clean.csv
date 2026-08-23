@@ -1,0 +1,11 @@
+lot_number,experiment_date_text,planned_or_available_wafers,measurement_plan,conditioning_code,conditioning_repeats,conditioning_surface
+1,2th July 2024,10,89 & 9 points,3C ,3,Chuck
+2,5th July 2024,10,89 & 9  points,1C,1,Chuck
+3,9th July 2024,10,89 & 9 points,9C,9,Chuck
+4,11th July 2024,10,89 & 9 points,3C - Si,3,Si wafer
+5,19th July 2024,10,89 & 9 points,1C - Si ,1,Si wafer
+6,1st Aug 2024,10,89 & 9 points,9C - Si,9,Si wafer
+7,5th Aug 2024,6,89 & 9 points,3C - SiO2,3,SiO2 wafer
+8,7th Aug 2024,10,89 points,3C - SiO2,3,SiO2 wafer
+9,21st Aug 2024,10,89 & 9 points,3C,3,Chuck
+10,22nd Aug 2024,10,89 points,3C - SiO2,3,SiO2 wafer

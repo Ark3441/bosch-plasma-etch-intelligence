@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "scope": "one-wafer OES decoding prototype; not an OES predictive benchmark",
+  "wafer_id": "2024-07-09_02",
+  "source_file": "Day_2024_07_09.nc",
+  "group_name": "Wafer_02",
+  "oes_time_samples": 15064,
+  "oes_spectral_channels": 3648,
+  "oes_wavelength_min_nm": 185.89122009277344,
+  "oes_wavelength_max_nm": 883.9669552284213,
+  "oes_duration_native_time_units": 658.8120021820068,
+  "oes_median_sampling_interval_native": 0.040593862533569336,
+  "oes_total_intensity_mean": 22.086755914357727,
+  "oes_total_intensity_std": 15.58643493330494,
+  "oes_total_intensity_linear_slope_per_native_time": 0.004797462446813741,
+  "full_decoded_matrix_materialized": false,
+  "spectral_band_count": 64,
+  "top_mean_intensity_channels": [
+    {
+      "wafer_id": "2024-07-09_02",
+      "wavelength_nm": 684.38685462903,
+      "mean_intensity": 2729.1251419511727
+    },
+    {
+      "wafer_id": "2024-07-09_02",
+      "wavelength_nm": 689.0549949034821,
+      "mean_intensity": 887.4198242951446
+    },
+    {
+      "wafer_id": "2024-07-09_02",
+      "wavelength_nm": 702.4758819772795,
+      "mean_intensity": 852.3013412623814
+    },
+    {
+      "wafer_id": "2024-07-09_02",
+      "wavelength_nm": 684.2000422165218,
+      "mean_intensity": 577.7628097647719
+    },
+    {
+      "wafer_id": "2024-07-09_02",
+      "wavelength_nm": 684.5736603673513,
+      "mean_intensity": 478.2955485549184
+    },
+    {
+      "wafer_id": "2024-07-09_02",
+      "wavelength_nm": 515.1401483955849,
+      "mean_intensity": 418.3144770294005
+    },
+    {
+      "wafer_id": "2024-07-09_02",
+      "wavelength_nm": 702.6620386240237,
+      "mean_intensity": 406.9666963603755
+    },
+    {
+      "wafer_id": "2024-07-09_02",
+      "wavelength_nm": 622.7565578796928,
+      "mean_intensity": 352.05457771415473
+    },
+    {
+      "wafer_id": "2024-07-09_02",
+      "wavelength_nm": 514.9475246763468,
+      "mean_intensity": 300.65943539640864
+    },
+    {
+      "wafer_id": "2024-07-09_02",
+      "wavelength_nm": 738.6490905639681,
+      "mean_intensity": 293.02195021625266
+    },
+    {
+      "wafer_id": "2024-07-09_02",
+      "wavelength_nm": 682.1446652845962,
+      "mean_intensity": 275.2171658655828
+    },
+    {
+      "wafer_id": "2024-07-09_02",
+      "wavelength_nm": 689.8015098721389,
+      "mean_intensity": 262.898254752353
+    }
+  ],
+  "full_decoded_matrix_saved": false
+}
