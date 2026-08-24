@@ -22,7 +22,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 from bosch_etch.config import FIGURE_DIR, PROCESSED_DIR, TABLE_DIR
-from bosch_etch.cycles import summarize_trace_cycles
+from bosch_etch.cycles import summarize_trace_cycles, summarize_trace_phases
 from bosch_etch.process import group_to_wafer_id
 
 
@@ -37,6 +37,7 @@ def main() -> None:
     cycle_tables = []
     qa_rows = []
     feature_rows = []
+    phase_tables = []
     for path in files:
         group_name = path.name.removesuffix(".csv.gz")
         wafer_id = group_to_wafer_id(group_name)
@@ -45,6 +46,7 @@ def main() -> None:
         cycle_tables.append(cycles)
         qa_rows.append(qa)
         feature_rows.append(features)
+        phase_tables.append(summarize_trace_phases(trace, wafer_id, group_name))
         print(
             f"[cycle] {wafer_id}: included={qa['cycles_included_for_features']}, "
             f"Gas4 edges={qa['gas4_rising_edges_in_grid']}, pressure peaks={qa['pressure_peaks_in_grid']}"
@@ -53,9 +55,13 @@ def main() -> None:
     cycles = pd.concat(cycle_tables, ignore_index=True)
     qa = pd.DataFrame(qa_rows).sort_values("wafer_id").reset_index(drop=True)
     features = pd.DataFrame(feature_rows).sort_values("wafer_id").reset_index(drop=True)
+    phase_profiles = pd.concat(phase_tables, ignore_index=True).sort_values(
+        ["wafer_id", "process_sensor", "phase_order"]
+    ).reset_index(drop=True)
     cycles.to_csv(PROCESSED_DIR / "process_cycle_key_signals.csv.gz", index=False, compression="gzip")
     qa.to_csv(PROCESSED_DIR / "process_cycle_qa.csv", index=False)
     features.to_csv(PROCESSED_DIR / "process_cycle_features.csv.gz", index=False, compression="gzip")
+    phase_profiles.to_csv(PROCESSED_DIR / "process_phase_profiles.csv.gz", index=False, compression="gzip")
 
     selected = cycles.loc[cycles["wafer_id"] == "2024-07-09_02"].copy()
     fig, axes = plt.subplots(2, 1, figsize=(10, 7), sharex=True, constrained_layout=True)
@@ -98,4 +104,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

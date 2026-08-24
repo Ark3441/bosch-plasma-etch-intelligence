@@ -7,5 +7,5 @@ joblib>=1.4
 netCDF4>=1.7
 openpyxl>=3.1
 jupyterlab>=4.2
-streamlit>=1.38
+streamlit>=1.51
 plotly>=5.24

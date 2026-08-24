@@ -227,20 +227,19 @@ NOTEBOOKS: dict[str, list[dict]] = {
     ],
     "04_spatial_kpi_engineering.ipynb": [
         md("""
-        # 04. 웨이퍼 단위 Spatial KPI 및 검토 우선순위
+        # 04. 웨이퍼 단위 Spatial KPI: 단일 점수 대신 7개 결과 지표
 
-        7,832개 좌표 행을 88개 웨이퍼 단위 KPI 테이블로 변환합니다. 검토 점수는 불량 확률이 아니라 상대적 이상도입니다.
+        7,832개 좌표 행을 88개 웨이퍼 단위 KPI 테이블로 변환합니다. 서로 다른 물리 의미의 지표를 임의 가중합하지 않습니다.
         """),
         code(SETUP),
         code("""
         from bosch_etch.data import load_measurements_89, prepare_measurements_89, load_lot_status
-        from bosch_etch.kpi import compute_all_wafer_kpis, add_review_priority_score
+        from bosch_etch.kpi import compute_all_wafer_kpis
 
         measurement89 = prepare_measurements_89(load_measurements_89())
         lots = load_lot_status()
         kpis = compute_all_wafer_kpis(measurement89)
         kpis = kpis.merge(lots, on='lot_number', how='left', validate='many_to_one')
-        kpis = add_review_priority_score(kpis)
         kpis.to_csv(PROCESSED_DIR / 'wafer_kpis.csv', index=False)
 
         print("KPI table shape:", kpis.shape)
@@ -252,15 +251,10 @@ NOTEBOOKS: dict[str, list[dict]] = {
         print(selected[[
             'wafer_id', 'mean_si_etch_um', 'mean_oxide_etch_um', 'selectivity_ratio_of_means',
             'cv_si_nonuniformity_pct', 'range_si_nonuniformity_pct',
-            'center_minus_edge_si_um', 'left_minus_right_si_um', 'top_minus_bottom_si_um',
-            'review_priority_score', 'review_priority_percentile', 'top_5pct_review_flag'
+            'center_minus_edge_si_um', 'left_minus_right_si_um', 'top_minus_bottom_si_um'
         ]].to_string(index=False))
 
-        print("\\nTop review-priority wafers")
-        print(kpis.nlargest(8, 'review_priority_score')[[
-            'wafer_id', 'lot_number', 'wafer_number', 'review_priority_score',
-            'review_priority_percentile', 'top_5pct_review_flag'
-        ]].to_string(index=False))
+        print("\\nSeven metrics remain separate; no weighted score is created.")
         """),
         code("""
         columns = [
@@ -279,7 +273,7 @@ NOTEBOOKS: dict[str, list[dict]] = {
         fig.savefig(FIGURE_DIR / 'wafer_kpi_distributions.png', dpi=180, bbox_inches='tight')
         """),
         md("""
-        상위 5% 플래그는 자동 불량 판정이 아닙니다. 공간 비균일도, 방향성, Center−Edge, 원측정 결측도를 결합한 **엔지니어 검토 우선순위**입니다.
+        이 노트북은 가중 점수나 Fail label을 만들지 않습니다. 7개 결과 지표는 12번 노트북에서 적절한 기준 분포와 각각 비교합니다.
         """),
     ],
     "05_process_data_decoding.ipynb": [

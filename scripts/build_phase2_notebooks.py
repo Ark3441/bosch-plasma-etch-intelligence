@@ -251,37 +251,49 @@ NOTEBOOKS = {
     ],
     "12_anomaly_root_cause.ipynb": [
         md("""
-        # 12. 이상 웨이퍼와 원인 후보 진단
+        # 12. 7개 결과 지표별 이탈도와 공정 후보 진단
 
-        진단 우선순위는 세 신호의 percentile을 결합합니다.
-
-        `0.45 × 공간 검토 percentile + 0.35 × OOF 잔차 percentile + 0.20 × 공정 이탈 percentile`
-
-        이 값은 불량 확률이 아니며 상위 5%는 엔지니어가 먼저 볼 후보입니다.
+        가중합을 사용하지 않고 각 지표의 평균·중앙값 대비 편차와 상대 이탈 percentile을 따로 보존합니다.
         """),
         code(SETUP),
         code("""
-        diagnostic = pd.read_csv(PROCESSED_DIR / "diagnostic_priority.csv")
-        print(diagnostic[["wafer_id", "review_priority_percentile", "model_residual_percentile", "process_outlier_percentile", "diagnostic_priority_score", "top_5pct_diagnostic_review_flag"]].head(12).to_string(index=False))
+        from bosch_etch.diagnostics import build_output_metric_deviation_profiles
+        kpis = pd.read_csv(PROCESSED_DIR / "wafer_kpis.csv")
+        profiles = build_output_metric_deviation_profiles(kpis)
+        profiles.to_csv(PROCESSED_DIR / "output_metric_deviation_profiles.csv", index=False)
+        selected = profiles.loc[
+            profiles.wafer_id.eq("2024-07-09_02") &
+            profiles.reference_scope.eq("conditioning")
+        ].sort_values("metric_order")
+        print(selected[[
+            "metric_label", "observed_value", "reference_mean", "reference_median",
+            "standard_z", "hybrid_robust_z", "deviation_percentile", "status"
+        ]].to_string(index=False))
         """),
         code("""
-        selected = diagnostic.loc[diagnostic.wafer_id == "2024-07-09_02"]
         candidates = pd.read_csv(TABLE_DIR / "process_deviation_candidates.csv")
-        print("Selected wafer")
-        print(selected[["wafer_id", "diagnostic_priority_score", "diagnostic_priority_percentile", "top_5pct_diagnostic_review_flag"]].to_string(index=False))
-        print("\\nTop process-deviation candidates")
+        print("Top process-deviation candidates")
         print(candidates.loc[candidates.wafer_id == "2024-07-09_02"].to_string(index=False))
         """),
         code("""
-        top = diagnostic.head(15).sort_values("diagnostic_priority_score")
+        label_map = {
+            "left_minus_right_si_um": "Left - Right", "top_minus_bottom_si_um": "Top - Bottom",
+            "center_minus_edge_si_um": "Center - Edge", "selectivity_ratio_of_means": "Selectivity",
+            "cv_si_nonuniformity_pct": "Uniformity (CV)", "mean_si_etch_um": "Mean Si etch",
+            "mean_oxide_etch_um": "Mean SiO2 etch",
+        }
+        plot_data = selected.sort_values("deviation_percentile").assign(
+            plot_label=lambda frame: frame.metric_key.map(label_map)
+        )
         fig, ax = plt.subplots(figsize=(9, 6), constrained_layout=True)
-        colors = np.where(top.top_5pct_diagnostic_review_flag, "#E74646", "#176B87")
-        ax.barh(top.wafer_id, top.diagnostic_priority_score, color=colors)
-        ax.set(title="Engineering diagnostic review priority", xlabel="Composite score")
+        colors = np.where(plot_data.deviation_percentile >= 95, "#E74646", "#176B87")
+        ax.barh(plot_data.plot_label, plot_data.deviation_percentile, color=colors)
+        ax.axvline(95, color="#E74646", linestyle="--")
+        ax.set(title="Seven-metric deviation profile", xlabel="Deviation percentile", xlim=(0, 102))
         ax.grid(axis="x", alpha=.18)
         """),
         md("""
-        공정 이탈 후보와 Spearman 상관은 **원인 확정이 아닙니다**. Lot, conditioning, 웨이퍼 순서가 함께 변할 수 있으므로 recipe log·장비 상태·추가 DOE로 확인해야 합니다.
+        이탈 percentile은 신뢰도나 불량확률이 아닙니다. 공정 후보와 상관 역시 **원인 확정이 아니므로** recipe log·장비 상태·추가 DOE로 확인합니다.
         """),
     ],
     "13_dashboard_handoff.ipynb": [
@@ -290,18 +302,18 @@ NOTEBOOKS = {
 
         ## 완성된 화면
 
-        - Wafer 선택과 8개 KPI 카드
+        - 굵은 프로젝트명과 Wafer 선택
+        - 7개 결과 지표별 이탈도 카드·bar·table
         - Si / SiO₂ 89-point Map
         - 동일 Lot 내 웨이퍼 순서 비교
         - Lot-group OOF 모델 성능
-        - 공간·잔차·공정 이탈 통합 진단
+        - 공정 이탈 후보
         - 100-cycle 기준 grid와 OES chunk 파이프라인
-
-        배포 화면: https://bosch-etch-intelligence.ark3441.chatgpt.site
         """),
         code(SETUP),
         code("""
         kpis = pd.read_csv(PROCESSED_DIR / "wafer_kpis.csv")
+        profiles = pd.read_csv(PROCESSED_DIR / "output_metric_deviation_profiles.csv")
         selected = kpis.loc[kpis.wafer_id == "2024-07-09_02"].iloc[0]
         checks = {
             "mean_si_etch_um": 43.90555393258427,
@@ -313,14 +325,17 @@ NOTEBOOKS = {
         }
         for key, expected in checks.items():
             actual = float(selected[key])
-            print(f"{key:35s} actual={actual: .9f} expected={expected: .9f} pass={abs(actual-expected)<1e-9}")
+            assert abs(actual-expected) < 1e-9
+        assert profiles.shape[0] == 88 * 7 * 2
+        print("KPI and profile regression: PASS")
         """),
         code("""
         outputs = [
             PROCESSED_DIR / "process_cycle_qa.csv",
             TABLE_DIR / "model_feature_set_comparison.csv",
             TABLE_DIR / "oes_prototype_validation.json",
-            PROCESSED_DIR / "diagnostic_priority.csv",
+            PROCESSED_DIR / "output_metric_deviation_profiles.csv",
+            PROCESSED_DIR / "diagnostic_context.csv",
         ]
         for path in outputs:
             print(path.relative_to(PROJECT_ROOT), "exists=", path.exists(), "bytes=", path.stat().st_size if path.exists() else 0)

@@ -37,6 +37,34 @@ KEY_CYCLE_SIGNALS = [
     "Stat3_Etch_MV_EpdIntensity",
 ]
 
+# The source documentation specifies 100 × (SF6 4.5 s + C4F8 1.5 s).
+# The cycle grid is aligned to the recurring Gas4 rising edge; the observed
+# 1.5 s / 4.5 s timing then maps the first window to passivation and the second
+# to etch.  This labels time windows, not the unpublished identity of Gas4/5.
+PHASE_WINDOWS: tuple[dict[str, float | int | str], ...] = (
+    {
+        "phase_key": "passivation",
+        "phase_label": "Passivation (C4F8, 0–1.5 s)",
+        "phase_label_ko": "Passivation (C₄F₈, 0–1.5초)",
+        "phase_order": 0,
+        "phase_start_fraction_s": 0.0,
+        "phase_end_fraction_s": 1.5,
+    },
+    {
+        "phase_key": "etch",
+        "phase_label": "Etch (SF6, 1.5–6 s)",
+        "phase_label_ko": "Etch (SF₆, 1.5–6초)",
+        "phase_order": 1,
+        "phase_start_fraction_s": 1.5,
+        "phase_end_fraction_s": 6.0,
+    },
+)
+
+PHASE_MAPPING_BASIS = (
+    "documented 6 s recipe duration mapped after Gas4-rising cycle alignment; "
+    "gas-channel identity itself is not asserted"
+)
+
 
 @dataclass(frozen=True)
 class CycleGrid:
@@ -219,6 +247,94 @@ def _cycle_aggregate(values: np.ndarray) -> dict[str, float]:
     }
 
 
+def summarize_trace_phases(
+    trace: pd.DataFrame,
+    wafer_id: str,
+    group_name: str,
+    expected_cycles: int = 100,
+) -> pd.DataFrame:
+    """Summarise every logged parameter separately in passivation and etch.
+
+    One row represents one wafer × sensor × phase.  Phase means are first
+    calculated within each eligible cycle and then aggregated across cycles so
+    a trace with a few extra samples cannot silently receive more weight.
+    """
+    grid = estimate_cycle_grid(trace, expected_cycles=expected_cycles)
+    time_s = trace["time_s"].to_numpy(dtype=float)
+    raw_features = [column for column in trace.columns if column != "time_s"]
+    phase_cycle_means: dict[tuple[str, str], list[float]] = {
+        (feature, str(phase["phase_key"])): []
+        for feature in raw_features
+        for phase in PHASE_WINDOWS
+    }
+    phase_cycle_stds: dict[tuple[str, str], list[float]] = {
+        key: [] for key in phase_cycle_means
+    }
+
+    for cycle_index in range(expected_cycles):
+        start_s = grid.start_s + cycle_index * grid.period_s
+        end_s = start_s + grid.period_s
+        cycle_mask = (time_s >= start_s) & (time_s < end_s)
+        sample_count = int(cycle_mask.sum())
+        rf_overlap_s = max(
+            0.0,
+            min(end_s, grid.active_end_s) - max(start_s, grid.active_start_s),
+        )
+        include_for_features = bool(
+            sample_count > 0 and rf_overlap_s / grid.period_s >= 0.75
+        )
+        if not include_for_features:
+            continue
+
+        relative_time = time_s - start_s
+        for phase in PHASE_WINDOWS:
+            phase_start = float(phase["phase_start_fraction_s"])
+            phase_end = min(float(phase["phase_end_fraction_s"]), grid.period_s)
+            phase_mask = cycle_mask & (relative_time >= phase_start) & (relative_time < phase_end)
+            if not phase_mask.any():
+                continue
+            for feature in raw_features:
+                values = trace.loc[phase_mask, feature].to_numpy(dtype=float)
+                key = (feature, str(phase["phase_key"]))
+                phase_cycle_means[key].append(float(np.mean(values)))
+                phase_cycle_stds[key].append(float(np.std(values, ddof=0)))
+
+    rows: list[dict[str, float | int | str]] = []
+    for feature in raw_features:
+        sensor = _short_name(feature)
+        for phase in PHASE_WINDOWS:
+            phase_key = str(phase["phase_key"])
+            means = np.asarray(phase_cycle_means[(feature, phase_key)], dtype=float)
+            stds = np.asarray(phase_cycle_stds[(feature, phase_key)], dtype=float)
+            aggregate = _cycle_aggregate(means)
+            rows.append(
+                {
+                    "wafer_id": wafer_id,
+                    "group_name": group_name,
+                    "raw_feature": feature,
+                    "process_sensor": sensor,
+                    "phase_key": phase_key,
+                    "phase_label": str(phase["phase_label"]),
+                    "phase_label_ko": str(phase["phase_label_ko"]),
+                    "phase_order": int(phase["phase_order"]),
+                    "phase_start_s": float(phase["phase_start_fraction_s"]),
+                    "phase_end_s": min(float(phase["phase_end_fraction_s"]), grid.period_s),
+                    "phase_duration_s": min(float(phase["phase_end_fraction_s"]), grid.period_s)
+                    - float(phase["phase_start_fraction_s"]),
+                    "phase_mapping_basis": PHASE_MAPPING_BASIS,
+                    "cycles_included": int(means.size),
+                    "phase_mean": aggregate["cycle_mean"],
+                    "cycle_to_cycle_std": aggregate["cycle_to_cycle_std"],
+                    "first10_mean": aggregate["first10_mean"],
+                    "last10_mean": aggregate["last10_mean"],
+                    "last10_minus_first10": aggregate["last10_minus_first10"],
+                    "linear_drift_per_cycle": aggregate["linear_drift_per_cycle"],
+                    "mean_within_cycle_std": float(np.nanmean(stds)) if stds.size else np.nan,
+                }
+            )
+    return pd.DataFrame(rows)
+
+
 def summarize_trace_cycles(
     trace: pd.DataFrame,
     wafer_id: str,
@@ -351,6 +467,7 @@ def run_cycle_pipeline(
     cycle_tables: list[pd.DataFrame] = []
     qa_rows: list[dict] = []
     feature_rows: list[dict] = []
+    phase_tables: list[pd.DataFrame] = []
     for row in inventory.itertuples(index=False):
         trace = decode_process_group(row.group_name)
         cycle_table, qa, features = summarize_trace_cycles(
@@ -361,6 +478,7 @@ def run_cycle_pipeline(
         cycle_tables.append(cycle_table)
         qa_rows.append(qa)
         feature_rows.append(features)
+        phase_tables.append(summarize_trace_phases(trace, row.wafer_id, row.group_name))
         print(
             f"[cycle] {row.wafer_id}: period={qa['estimated_period_s']:.3f}s, "
             f"edges={qa['gas4_rising_edges_in_grid']}, peaks={qa['pressure_peaks_in_grid']}, "
@@ -370,8 +488,12 @@ def run_cycle_pipeline(
     cycles = pd.concat(cycle_tables, ignore_index=True)
     qa_table = pd.DataFrame(qa_rows).sort_values("wafer_id").reset_index(drop=True)
     features = pd.DataFrame(feature_rows).sort_values("wafer_id").reset_index(drop=True)
+    phase_profiles = pd.concat(phase_tables, ignore_index=True).sort_values(
+        ["wafer_id", "process_sensor", "phase_order"]
+    ).reset_index(drop=True)
     output_dir.mkdir(parents=True, exist_ok=True)
     cycles.to_csv(output_dir / "process_cycle_key_signals.csv.gz", index=False, compression="gzip")
     qa_table.to_csv(output_dir / "process_cycle_qa.csv", index=False)
     features.to_csv(output_dir / "process_cycle_features.csv.gz", index=False, compression="gzip")
+    phase_profiles.to_csv(output_dir / "process_phase_profiles.csv.gz", index=False, compression="gzip")
     return cycles, qa_table, features

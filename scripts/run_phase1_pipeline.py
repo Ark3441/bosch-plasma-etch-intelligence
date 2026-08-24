@@ -25,9 +25,14 @@ from bosch_etch.data import (
     prepare_measurements_89,
     prepare_measurements_9,
 )
-from bosch_etch.kpi import add_review_priority_score, compute_all_wafer_kpis
+from bosch_etch.kpi import compute_all_wafer_kpis
 from bosch_etch.plotting import plot_radial_profile, plot_wafer_map
-from bosch_etch.process import process_feature_availability, process_inventory, summarize_all_process_groups
+from bosch_etch.process import (
+    estimate_process_sensor_resolutions,
+    process_feature_availability,
+    process_inventory,
+    summarize_all_process_groups,
+)
 
 
 SELECTED_WAFER = "2024-07-09_02"
@@ -51,7 +56,6 @@ def main() -> None:
     quality = data_quality_summary(raw89, raw9)
     kpis = compute_all_wafer_kpis(measurements)
     kpis = kpis.merge(lot_status, on="lot_number", how="left", validate="many_to_one")
-    kpis = add_review_priority_score(kpis)
 
     selected = kpis.loc[kpis["wafer_id"] == SELECTED_WAFER].iloc[0]
     expected = {
@@ -71,6 +75,7 @@ def main() -> None:
     assert inventory["median_sampling_interval_s"].between(0.19, 0.22).all()
     feature_availability = process_feature_availability()
     assert int(feature_availability["available_in_all_groups"].sum()) == 31
+    sensor_resolutions = estimate_process_sensor_resolutions()
 
     process_features = summarize_all_process_groups()
     modeling_table = kpis.merge(process_features, on="wafer_id", how="left", validate="one_to_one")
@@ -82,6 +87,7 @@ def main() -> None:
     kpis.to_csv(PROCESSED_DIR / "wafer_kpis.csv", index=False)
     inventory.to_csv(PROCESSED_DIR / "process_inventory.csv", index=False)
     feature_availability.to_csv(PROCESSED_DIR / "process_feature_availability.csv", index=False)
+    sensor_resolutions.to_csv(TABLE_DIR / "process_sensor_resolution.csv", index=False)
     process_features.to_csv(PROCESSED_DIR / "process_features_phase1.csv.gz", index=False, compression="gzip")
     modeling_table.to_csv(PROCESSED_DIR / "modeling_table_phase1.csv.gz", index=False, compression="gzip")
     quality.to_csv(TABLE_DIR / "data_quality_summary.csv", index=False)
@@ -149,12 +155,7 @@ def main() -> None:
     )
 
     print(json.dumps(validation, ensure_ascii=False, indent=2))
-    print("\nTop review-priority wafers (review flag, not automatic fail):")
-    print(
-        kpis.nlargest(6, "review_priority_score")
-        [["wafer_id", "review_priority_score", "review_priority_percentile", "top_5pct_review_flag"]]
-        .to_string(index=False)
-    )
+    print("\nSeven output metrics are assessed independently in the diagnostic phase.")
 
 
 if __name__ == "__main__":

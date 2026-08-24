@@ -10,7 +10,7 @@ import zipfile
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = PROJECT_ROOT.parent / "BOSCH_Plasma_Etch_Intelligence_Full.zip"
+OUTPUT = PROJECT_ROOT.parent / "BOSCH_Plasma_Etch_Intelligence_Metric_Profile.zip"
 MANIFEST = PROJECT_ROOT / "reports" / "tables" / "release_manifest.csv"
 
 

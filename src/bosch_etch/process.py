@@ -94,6 +94,64 @@ def process_feature_availability(
     return pd.DataFrame(rows)
 
 
+def estimate_process_sensor_resolutions(
+    process_path: Path = RAW_DIR / "Process_data.nc",
+    dictionary_path: Path = RAW_DIR / "Dictionary_process.nc",
+) -> pd.DataFrame:
+    """Estimate the native logger increment for each process sensor.
+
+    The files contain dictionary-decoded floating-point values but do not ship
+    a separate resolution specification.  For each wafer we therefore take
+    the smallest positive step between decoded levels, then use the median of
+    those per-wafer steps.  This is deliberately a *practical-change floor*,
+    not a statement about calibration accuracy or measurement uncertainty.
+    """
+    Dataset = _netcdf_dataset()
+    per_sensor_steps: dict[str, list[float]] = {}
+    per_sensor_group_count: Counter[str] = Counter()
+
+    with Dataset(dictionary_path, "r") as dictionary_ds:
+        decoder = dictionary_ds["data"][:]
+    with Dataset(process_path, "r") as process_ds:
+        total_groups = len(process_ds.groups)
+        for group in process_ds.groups.values():
+            features = [str(value) for value in group["feature"][:].tolist()]
+            values = decoder[group["data"][:]]
+            for index, raw_feature in enumerate(features):
+                per_sensor_group_count[raw_feature] += 1
+                series = np.asarray(values[:, index], dtype=float)
+                finite = series[np.isfinite(series)]
+                if finite.size < 2:
+                    continue
+                # Nine decimal places remove binary representation noise while
+                # retaining the smallest increments present in this dataset.
+                levels = np.unique(np.round(finite, 9))
+                differences = np.diff(levels)
+                tolerance = max(1e-12, float(np.max(np.abs(levels))) * 1e-10)
+                positive = differences[differences > tolerance]
+                if positive.size:
+                    per_sensor_steps.setdefault(raw_feature, []).append(float(positive.min()))
+
+    rows: list[dict[str, float | int | str | bool]] = []
+    for raw_feature in sorted(per_sensor_group_count):
+        steps = np.asarray(per_sensor_steps.get(raw_feature, []), dtype=float)
+        resolution = float(np.median(steps)) if steps.size else np.nan
+        rows.append(
+            {
+                "raw_feature": raw_feature,
+                "process_sensor": raw_feature.replace("Stat3_Etch_MV_", ""),
+                "group_count": int(per_sensor_group_count[raw_feature]),
+                "total_process_groups": int(total_groups),
+                "groups_with_observed_steps": int(steps.size),
+                "logger_resolution": resolution,
+                "resolution_available": bool(np.isfinite(resolution) and resolution > 0),
+                "resolution_method": "median of per-wafer minimum positive decoded increments",
+                "resolution_interpretation": "practical-change floor; not calibration uncertainty",
+            }
+        )
+    return pd.DataFrame(rows)
+
+
 def summarize_all_process_groups(
     process_path: Path = RAW_DIR / "Process_data.nc",
     dictionary_path: Path = RAW_DIR / "Dictionary_process.nc",

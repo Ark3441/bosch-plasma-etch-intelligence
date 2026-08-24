@@ -1,10 +1,8 @@
 # BOSCH Plasma Etch Process Intelligence
 
-**OES·장비 시계열 기반 식각 결과 예측 및 Wafer Spatial Anomaly Diagnosis**
+**7개 결과 지표별 이탈도·OES·장비 시계열 기반 Wafer Process Diagnosis**
 
-Zenodo의 공개 BOSCH 플라즈마 식각 실험 데이터를 사용한 재현 가능한 분석 프로젝트입니다. 친구 화면처럼 Wafer Map을 보여주는 데서 끝나지 않고, 원본 검증 → Cycle 분리 → OES chunk 디코딩 → Lot 단위 모델 검증 → 이상 원인 후보 → 대시보드까지 연결합니다.
-
-웹 대시보드: https://bosch-etch-intelligence.ark3441.chatgpt.site
+Zenodo의 공개 BOSCH 플라즈마 식각 실험 데이터를 사용한 재현 가능한 분석 프로젝트입니다. Wafer Map을 보여주는 데서 끝나지 않고, 원본 검증 → Cycle 분리 → OES chunk 디코딩 → Lot 단위 모델 검증 → **7개 결과 지표의 개별 이탈도** → 공정 후보 → 대시보드까지 연결합니다.
 
 ## 데이터 출처와 범위
 
@@ -13,7 +11,7 @@ Zenodo의 공개 BOSCH 플라즈마 식각 실험 데이터를 사용한 재현 
 - License: CC BY 4.0
 - 장비/recipe: 200 mm wafer, 1 s ignition, 100 × (SF₆ 4.5 s + C₄F₈ 1.5 s)
 
-이 데이터는 연구용 실험 데이터입니다. 본 프로젝트의 점수·모델·상위 5% 플래그는 양산 불량 확률이나 자동 합격/불합격 판정이 아닙니다.
+이 데이터는 연구용 실험 데이터입니다. 본 프로젝트의 percentile·모델·95 이상 플래그는 통계적 신뢰확률이나 양산 불량 확률, 자동 합격/불합격 판정이 아닙니다.
 
 ## 완료된 분석
 
@@ -21,14 +19,15 @@ Zenodo의 공개 BOSCH 플라즈마 식각 실험 데이터를 사용한 재현 
 |---|---|
 | 원본 검증 | 핵심 8개 파일 크기·MD5 검증, 원본 불변 보존 |
 | 측정 품질 | 89-point 7,832행·88 wafer, 9-point 식별자 누락 9행 격리 |
-| Spatial KPI | 평균 식각, 두 균일도 산식, Center−Edge, LR/TB, radial slope |
+| Spatial KPI | 평균 식각, 균일도, Center−Edge, LR/TB를 Wafer 단위로 계산 |
 | Process | 96개 그룹 디코딩; 86개는 31변수, 2024-07-02의 10개는 44변수 |
 | Cycle | 전 그룹 주기 6.0 s; Gas4 edge 98–99개, Pressure peak 99–100개 |
-| Cycle 특징 | 100-cycle 기준 grid, 부분 RF 경계 제외, drift·cycle 안정성 특징 |
+| Cycle·Phase 특징 | 100-cycle 기준 grid, 부분 RF 경계 제외, 31개 공통 센서의 Passivation/Etch별 drift·안정성 |
 | OES prototype | `2024-07-09_02`의 15,064 × 3,648 값을 chunk 디코딩 |
 | 모델 | 88 wafer·10 lot, nested GroupKFold OOF benchmark |
-| 진단 | 공간 KPI + OOF 잔차 + 공정 이탈의 엔지니어 검토 우선순위 |
-| UI | Hosted dashboard와 로컬 Streamlit 앱 |
+| 결과 진단 | 7개 지표를 가중합하지 않고 동일 Conditioning/전체 기준 이탈도로 각각 평가 |
+| 공정 탐색 | 동일 Conditioning·센서 해상도·Phase를 반영해 센서별 상위 후보를 제시(원인 확정 아님) |
+| UI | 프로젝트명을 첫 화면에 표시한 로컬 Streamlit 대시보드 |
 
 ## 핵심 결과
 
@@ -46,6 +45,17 @@ Zenodo의 공개 BOSCH 플라즈마 식각 실험 데이터를 사용한 재현 
 | Top−Bottom | −1.231262 μm |
 
 친구 화면의 `균일도 12.74%`는 공개 데이터의 고유 열이 아니라 별도 사용자 산식입니다. 이 프로젝트는 산식이 다른 값을 섞지 않고 CV와 Range를 함께 표시합니다.
+
+### 7개 결과 지표별 이탈도
+
+하나의 가중 점수는 어떤 물리 현상이 문제인지 가릴 수 있고, 상관된 지표를 중복 반영할 수 있습니다. 따라서 다음 지표를 각각 보존합니다.
+
+- 공간 형상: Left−Right, Top−Bottom, Center−Edge, 균일도(CV)
+- 식각량·재료: 평균 Si 식각, 평균 SiO₂ 식각, Selectivity
+
+각 Wafer는 자기 자신을 제외한 기준 분포와 비교합니다. 기본 화면은 같은 `Conditioning code + surface`의 다른 Wafer를 사용하고, 전체 88 WF 비교는 민감도 확인용으로 제공합니다. 평균·중앙값 대비 편차, 일반 z, 보수적 z, 절대 이탈 percentile을 함께 저장합니다.
+
+표준편차가 작은 데이터에서 z가 과도하게 커질 수 있으므로 보수적 z의 분모는 `1.4826×MAD`, `IQR/1.349`, `(P95−P05)/3.2898` 중 가장 큰 값을 사용합니다. 최종 화면은 z 자체를 확률처럼 쓰지 않고, 지표별 절대 이탈의 상대 순위인 percentile을 중심으로 보여줍니다. Selectivity와 평균 SiO₂처럼 강하게 연결된 지표는 서로 독립적인 두 표로 합산하지 않습니다.
 
 ### Lot-group OOF 모델
 
@@ -69,6 +79,21 @@ Aggregate-only 대비 Cycle 특징은 평균 Si 식각 MAE를 약 20.8%, Center�
 
 문서의 `100 cycles`와 로그에서 관측된 edge/peak 수는 다른 개념입니다. 100개로 강제 분할한 뒤 경계의 비활성 구간을 정상 cycle처럼 평균하지 않습니다.
 
+### 공정 후보: z-score 단독 순위에서 Phase·해상도 기반 순위로 개선
+
+이전 후보 표는 각 aggregate feature의 robust z 절댓값을 정렬했습니다. 이 방식은 동일한 `Gas7Flow`가 평균·표준편차·기울기로 여러 번 등장할 수 있고, 분포가 매우 좁거나 값이 양자화된 센서는 작은 차이도 크게 보일 수 있었습니다.
+
+수정본은 다음 순서로 후보를 계산합니다.
+
+1. 공개 recipe의 6초 Cycle을 Gas4 rising edge에 정렬한 뒤 `0–1.5초=C₄F₈ Passivation`, `1.5–6초=SF₆ Etch` 시간 창으로 나눕니다. 이는 문서의 시간 길이에 근거한 Phase 매핑이며 Gas4·Gas5의 실제 가스명을 임의로 확정하지 않습니다.
+2. 모든 공통 센서에 대해 Phase 평균, Cycle 간 변동, 후반10−초반10, Cycle당 drift를 계산합니다.
+3. 선택 WF를 제외하고 같은 Conditioning의 다른 WF와 비교합니다. 전체 88 WF 기준은 민감도 확인용으로 별도 저장합니다.
+4. 원시 decoded level에서 센서별 기록 해상도를 추정합니다. 최종 분모는 `robust 분포 scale`과 `실질 변화 floor` 중 큰 값입니다.
+5. 센서 하나에서 2 Phase × 4 요약값을 비교하되, 가장 큰 값을 그 센서의 대표값으로 삼아 **센서당 한 번만** 후보 표에 넣습니다.
+6. 같은 센서 안에서 88 WF의 대표 이탈 크기 순위를 percentile로 바꿔 상위 5개 센서를 제시합니다.
+
+기록 해상도는 `각 WF의 최소 양의 decoded step → WF 간 중앙값`으로 추정한 실질 변화 floor입니다. 교정 정확도나 통계적 표준오차가 아닙니다. `deviation_percentile=96.6` 역시 신뢰도 96.6%나 불량확률이 아니라 같은 센서 내 상대 순위입니다. 상세 산식은 `reports/PROCESS_PHASE_CANDIDATE_METHOD.md`에 정리했습니다.
+
 ### 실제 OES prototype
 
 `2024-07-09_02` 한 장에 대해 다음을 실제 추출했습니다.
@@ -88,18 +113,18 @@ bosch_plasma_etch_intelligence/
 ├─ app.py                         # 로컬 Streamlit 대시보드
 ├─ data/
 │  ├─ raw/                        # 변경하지 않는 Zenodo 원본
-│  └─ processed/                  # 측정·Cycle·OES·모델/진단 테이블
+│  └─ processed/                  # 측정·Cycle·OES·모델/7개 지표 프로파일
 ├─ notebooks/                     # 01~13 실행 검증된 Jupyter 노트북
 ├─ src/bosch_etch/
 │  ├─ cycles.py                   # 100-cycle 기준 grid와 QA
 │  ├─ oes.py                      # chunk OES 디코딩
 │  ├─ modeling.py                 # nested Lot-group CV
-│  └─ diagnostics.py              # 잔차·공정 이탈 진단
+│  └─ diagnostics.py              # 지표별 leave-one-out 이탈도·공정 후보
 ├─ scripts/                       # 다운로드·전체 실행·노트북 생성
 ├─ models/                        # 전체 학습 demonstration 모델
 └─ reports/
    ├─ figures/
-   └─ tables/                     # 모든 QA·성능·검증 표
+   └─ tables/                     # 모든 QA·성능·센서 해상도·검증 표
 ```
 
 ## 빠른 실행
@@ -146,7 +171,7 @@ python scripts/run_oes_pipeline.py
 | 01 | `01_data_inventory.ipynb` | 파일과 키가 정확히 연결되는가? |
 | 02 | `02_measurement_cleaning.ipynb` | 원 결측·식별자 문제를 보존했는가? |
 | 03 | `03_wafer_map_eda.ipynb` | 공간 패턴과 기준 화면 수치가 재현되는가? |
-| 04 | `04_spatial_kpi_engineering.ipynb` | 88 wafer KPI를 어떻게 정의하는가? |
+| 04 | `04_spatial_kpi_engineering.ipynb` | 88 wafer KPI를 왜 하나의 점수로 합치지 않는가? |
 | 05 | `05_process_data_decoding.ipynb` | Process schema 변화가 있는가? |
 | 06 | `06_cycle_segmentation.ipynb` | 기대 100회와 관측 edge를 어떻게 구분하는가? |
 | 07 | `07_process_cycle_feature_engineering.ipynb` | 반복 안정성과 drift를 어떻게 요약하는가? |
@@ -154,7 +179,7 @@ python scripts/run_oes_pipeline.py
 | 09 | `09_oes_feature_engineering.ipynb` | spectrum과 band drift를 어떻게 특징화하는가? |
 | 10 | `10_modeling_table.ipynb` | 좌표/lot 누수를 어떻게 방지하는가? |
 | 11 | `11_model_training.ipynb` | baseline 대비 실제 OOF 개선이 있는가? |
-| 12 | `12_anomaly_root_cause.ipynb` | 무엇을 먼저 검토하고 왜 그런가? |
+| 12 | `12_anomaly_root_cause.ipynb` | 7개 지표의 이탈을 어떻게 각각 검증하는가? |
 | 13 | `13_dashboard_handoff.ipynb` | 화면과 결과를 어떻게 재현하는가? |
 
 ## 분석 원칙
@@ -166,4 +191,6 @@ python scripts/run_oes_pipeline.py
 5. Process/OES scaler·PCA·feature selection은 학습 fold 안에서만 fit합니다.
 6. 상관·공정 이탈은 인과 root cause 증거가 아닙니다.
 7. conditioning 효과는 추가 DOE 없이 인과효과로 주장하지 않습니다.
-
+8. 서로 다른 물리 의미의 지표를 임의 가중합하지 않고 원래 프로파일을 보존합니다.
+9. 이탈 percentile은 상대적 검토 순위이지 신뢰도나 불량확률이 아닙니다.
+10. Phase 후보는 센서 해상도 floor를 넘겨도 인과 원인이 아니며 recipe log·장비 상태·추가 DOE로 확인합니다.

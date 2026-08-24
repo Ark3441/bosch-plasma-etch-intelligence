@@ -66,37 +66,3 @@ def compute_all_wafer_kpis(measurements: pd.DataFrame) -> pd.DataFrame:
         for _, group in measurements.groupby("wafer_id", sort=True)
     ]
     return pd.DataFrame(rows).sort_values(["lot_number", "wafer_number"]).reset_index(drop=True)
-
-
-def add_review_priority_score(kpis: pd.DataFrame) -> pd.DataFrame:
-    """Create a transparent review-priority score, not an automatic fail label.
-
-    Each component is converted to an empirical percentile after robust
-    median/MAD scaling. Higher means more unusual relative to this dataset.
-    """
-    df = kpis.copy()
-    components = {
-        "cv_si_nonuniformity_pct": 0.25,
-        "center_minus_edge_si_um": 0.25,
-        "left_minus_right_si_um": 0.15,
-        "top_minus_bottom_si_um": 0.15,
-        "radial_slope_si_um_per_mm": 0.10,
-        "original_postox_missing_pct": 0.10,
-    }
-    weighted = np.zeros(len(df), dtype=float)
-    for column, weight in components.items():
-        values = df[column].to_numpy(dtype=float)
-        median = np.nanmedian(values)
-        mad = np.nanmedian(np.abs(values - median))
-        scale = 1.4826 * mad if mad > 1e-12 else np.nanstd(values)
-        if not np.isfinite(scale) or scale <= 1e-12:
-            unusual = np.zeros(len(df), dtype=float)
-        else:
-            unusual = np.abs((values - median) / scale)
-        percentile = pd.Series(unusual).rank(method="average", pct=True).to_numpy() * 100.0
-        df[f"review_component_{column}_pctile"] = percentile
-        weighted += weight * percentile
-    df["review_priority_score"] = weighted
-    df["review_priority_percentile"] = df["review_priority_score"].rank(method="average", pct=True) * 100.0
-    df["top_5pct_review_flag"] = df["review_priority_percentile"] >= 95.0
-    return df

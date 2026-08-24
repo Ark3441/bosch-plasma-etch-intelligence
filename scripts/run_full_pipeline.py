@@ -52,10 +52,10 @@ def main() -> None:
     else:
         run_script("build_notebooks.py")
         run_script("build_phase2_notebooks.py")
+        run_script("update_metric_profile_notebooks.py")
         run_script("execute_notebooks.py")
     print("[DONE] Full project pipeline completed")
 
 
 if __name__ == "__main__":
     main()
-
