@@ -1,0 +1,42 @@
+{
+  "pages": [
+    {
+      "page": "한눈에 보는 공정",
+      "status": "passed"
+    },
+    {
+      "page": "품질이 달라졌나요? · SPC",
+      "status": "passed"
+    },
+    {
+      "page": "장비 신호가 달라졌나요? · FDC",
+      "status": "passed"
+    },
+    {
+      "page": "결과를 미리 예측할 수 있나요? · VM",
+      "status": "passed"
+    },
+    {
+      "page": "예측 이유와 틀린 정도",
+      "status": "passed"
+    },
+    {
+      "page": "어느 위치가 더 깎였나요?",
+      "status": "passed"
+    },
+    {
+      "page": "원인 후보와 확인 실험",
+      "status": "passed"
+    },
+    {
+      "page": "플라즈마 빛으로 보는 공정 · OES",
+      "status": "passed"
+    },
+    {
+      "page": "데이터 출처와 검증",
+      "status": "passed"
+    }
+  ],
+  "lot_wafer_selection": "passed",
+  "vm_all_models_and_empty_selection": "passed"
+}

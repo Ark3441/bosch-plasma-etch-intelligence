@@ -212,3 +212,33 @@ streamlit run app_v2.py
 88 wafer/10 Lot의 실제 실행 결과를 제공합니다. OES 다중 Lot 비교는 코드 경로만 구현되었으며
 이번 검증에서는 일별 원본 다운로드가 완성되지 않아 성능을 보고하지 않습니다.
 SPC·FDC는 탐색적 통계 진단이며 양산 판정·실고장 정확도·실제 DOE 성과가 아닙니다.
+
+
+### 최신 대시보드 UI 및 점검 후보
+
+`app_v2.py`는 어두운 네이비 배경, 밝은 본문, 주황색 강조와 식각맵을 사용합니다.
+9개 화면에서 공정 품질, FDC, 조기 품질 예측, 공간 패턴, 점검 후보와 실험 초안을 연결합니다.
+선택 웨이퍼의 SPE 기여도 기반 상위 센서와 전체 88개 웨이퍼의 관찰적 상관관계를 구분합니다.
+센서별 쉬운 설명과 확인할 사항을 제공하며, 역할이 확인되지 않은 채널의 의미는 추정하지 않습니다.
+실험 초안은 변경 인자·고정 조건·측정 결과·3묶음의 실행 순서로 표시합니다.
+실제 설정값과 결과는 비어 있으며, 미실행 제안입니다. 선택 웨이퍼는 조사 출발점이지 반복 식각 대상이 아닙니다.
+
+PowerShell에서 저장소 폴더로 이동한 후 실행합니다. 실행 창은 열어 두세요.
+
+```powershell
+python -m pip install -r requirements.txt
+python -m streamlit run app_v2.py --server.address 127.0.0.1 --server.port 8504
+```
+
+브라우저: http://127.0.0.1:8504
+
+대시보드 검증:
+
+```powershell
+python tests/test_dashboard_ui.py
+python tests/test_wafer_recommendations.py
+python tests/test_recommendations.py
+```
+
+9개 화면·선택 변경·모델 선택, 88개 웨이퍼 기여도 정합성 및 불충분한 자료 처리,
+관찰 근거 선정과 9회 실험 초안 구조를 검사합니다. 실제 장비 진단 정확도나 실험 성과 검증은 아닙니다.
