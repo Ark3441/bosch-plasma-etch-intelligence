@@ -1,0 +1,7 @@
+{
+  "wafers": 1,
+  "lots": 1,
+  "phase_alignment": "not verified; only whole-trace bands are modeled",
+  "species_assignment": "not attempted without calibration/reference lines",
+  "status": "insufficient lots for comparative VM"
+}

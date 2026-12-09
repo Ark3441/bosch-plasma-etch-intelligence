@@ -1,0 +1,5 @@
+{
+  "base_commit": "a28c29e3a1ae991a687a3685ef320df0ac790a66",
+  "existing_files_changed_other_than_readme": [],
+  "method": "git diff --name-only against V1 base; only README appendix allowed"
+}

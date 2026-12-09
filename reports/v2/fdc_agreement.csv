@@ -1,0 +1,4 @@
+a,b,agreement
+t2_alert,spe_alert,0.07954545454545454
+t2_alert,isolation_alert,0.9090909090909091
+spe_alert,isolation_alert,0.056818181818181816

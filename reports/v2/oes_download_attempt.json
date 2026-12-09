@@ -1,0 +1,10 @@
+{
+  "status": "pilot download stopped before first complete daily file; no multi-lot OES claim",
+  "partial_files": [
+    {
+      "file": "Day_2024_07_02.nc.part",
+      "bytes": 394264576,
+      "status": "incomplete; not analyzed"
+    }
+  ]
+}

@@ -194,3 +194,21 @@ python scripts/run_oes_pipeline.py
 8. 서로 다른 물리 의미의 지표를 임의 가중합하지 않고 원래 프로파일을 보존합니다.
 9. 이탈 percentile은 상대적 검토 순위이지 신뢰도나 불량확률이 아닙니다.
 10. Phase 후보는 센서 해상도 floor를 넘겨도 인과 원인이 아니며 recipe log·장비 상태·추가 DOE로 확인합니다.
+
+## V2: 공정 모니터링·진단 확장
+
+기존 01~13과 결과를 보존한 별도 확장입니다. 14~23 노트북에 SPC, Phase별 FDC,
+명목 cycle별 Early VM, 선형 SHAP·잔차, OES 비교 경로, 공간 진단, RCA, coded DOE,
+SQLite 가상 MES 및 별도 Streamlit 대시보드를 추가했습니다.
+
+```bash
+python scripts/run_v2.py
+python scripts/validate_v2.py
+streamlit run app_v2.py
+```
+
+[실행 결과와 실패·한계](reports/V2_VALIDATION.md) · [방법·재현·PDF 반영](reports/V2_METHODS.md)
+
+88 wafer/10 Lot의 실제 실행 결과를 제공합니다. OES 다중 Lot 비교는 코드 경로만 구현되었으며
+이번 검증에서는 일별 원본 다운로드가 완성되지 않아 성능을 보고하지 않습니다.
+SPC·FDC는 탐색적 통계 진단이며 양산 판정·실고장 정확도·실제 DOE 성과가 아닙니다.

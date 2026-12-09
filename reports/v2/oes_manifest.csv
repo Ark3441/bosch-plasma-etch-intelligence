@@ -1,0 +1,11 @@
+file,date,size_bytes,size_mib,md5,download_url,local_file_present,local_size_matches
+Day_2024_07_02.nc,2024-07-02,829417369,790.9940423965454,28f96ab71714e070af1b2ccddb952b60,https://zenodo.org/api/records/17122442/files/Day_2024_07_02.nc/content,False,False
+Day_2024_07_05.nc,2024-07-05,833563333,794.9479417800903,fe2a0432b433daf0bdf9745b877b879b,https://zenodo.org/api/records/17122442/files/Day_2024_07_05.nc/content,False,False
+Day_2024_07_09.nc,2024-07-09,817503133,779.6317415237427,1632b5b67f52cc8e8a53191777a330b7,https://zenodo.org/api/records/17122442/files/Day_2024_07_09.nc/content,False,False
+Day_2024_07_11.nc,2024-07-11,824221762,786.0391254425049,a32f4406f243d267a430fc9a3624ee28,https://zenodo.org/api/records/17122442/files/Day_2024_07_11.nc/content,False,False
+Day_2024_07_19.nc,2024-07-19,832144108,793.5944633483887,dd631872ca55ca28965e464fe81f13f2,https://zenodo.org/api/records/17122442/files/Day_2024_07_19.nc/content,False,False
+Day_2024_08_01.nc,2024-08-01,832648412,794.0754051208496,3a2f4efc1ee23fb09dbe1b920c1913ae,https://zenodo.org/api/records/17122442/files/Day_2024_08_01.nc/content,False,False
+Day_2024_08_05.nc,2024-08-05,476308655,454.24333095550537,4d13022c1817334dd02ffdfa936c4469,https://zenodo.org/api/records/17122442/files/Day_2024_08_05.nc/content,False,False
+Day_2024_08_07.nc,2024-08-07,823268300,785.1298332214355,a9e989c84ba2c29aecc6de7f3410f60c,https://zenodo.org/api/records/17122442/files/Day_2024_08_07.nc/content,False,False
+Day_2024_08_21.nc,2024-08-21,816255663,778.4420614242554,aeee1ee145575633b599a71c2622bb3a,https://zenodo.org/api/records/17122442/files/Day_2024_08_21.nc/content,False,False
+Day_2024_08_22.nc,2024-08-22,817952035,780.0598478317261,e63c41f3560914e9a1fa9c388314b3a5,https://zenodo.org/api/records/17122442/files/Day_2024_08_22.nc/content,False,False

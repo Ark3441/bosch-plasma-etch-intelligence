@@ -1,0 +1,56 @@
+{
+  "notebooks": [
+    {
+      "notebook": "14_spc_process_monitoring.ipynb",
+      "status": "executed",
+      "code_cells": 2
+    },
+    {
+      "notebook": "15_multivariate_fdc.ipynb",
+      "status": "executed",
+      "code_cells": 2
+    },
+    {
+      "notebook": "16_early_virtual_metrology.ipynb",
+      "status": "executed",
+      "code_cells": 2
+    },
+    {
+      "notebook": "17_model_explainability.ipynb",
+      "status": "executed",
+      "code_cells": 2
+    },
+    {
+      "notebook": "18_oes_multimodal_analysis.ipynb",
+      "status": "executed",
+      "code_cells": 2
+    },
+    {
+      "notebook": "19_wafer_spatial_diagnostics.ipynb",
+      "status": "executed",
+      "code_cells": 2
+    },
+    {
+      "notebook": "20_root_cause_validation.ipynb",
+      "status": "executed",
+      "code_cells": 2
+    },
+    {
+      "notebook": "21_doe_experiment_design.ipynb",
+      "status": "executed",
+      "code_cells": 2
+    },
+    {
+      "notebook": "22_sql_mes_pipeline.ipynb",
+      "status": "executed",
+      "code_cells": 2
+    },
+    {
+      "notebook": "23_dashboard_v2.ipynb",
+      "status": "executed",
+      "code_cells": 2
+    }
+  ],
+  "dashboard": "initial and Lot selection passed",
+  "unit_tests": "passed"
+}

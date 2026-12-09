@@ -1,0 +1,4 @@
+feature_set,target,model,n,mae,r2,tree_spread_coverage
+aggregate,mean_si_etch_um,Median,88,0.3507695893552102,-0.03591566595237694,
+aggregate,mean_si_etch_um,RandomForest,88,0.1958192563518408,0.6534248018261197,0.7272727272727273
+aggregate,mean_si_etch_um,Ridge,88,0.34933081595963666,-7.911956033884895,

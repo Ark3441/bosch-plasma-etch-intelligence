@@ -1,0 +1,11 @@
+{
+  "wafers": 88,
+  "lots": 10,
+  "measurement_rows": 7832,
+  "process_groups": 96,
+  "measurement_orphans": 0,
+  "missing_process_wafers": [],
+  "specification_limits": "not supplied",
+  "fault_labels": "not supplied",
+  "chronology": "wafer ID date and within-lot wafer number; not verified MES timestamp"
+}
