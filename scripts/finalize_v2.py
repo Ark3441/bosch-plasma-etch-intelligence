@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'reports/v2'
 BASE='a28c29e'
-changed=subprocess.check_output(['git','diff','--name-only',BASE],cwd=ROOT,text=True).splitlines()
+changed=subprocess.check_output(['git','diff','--name-only','--diff-filter=MDR',BASE],cwd=ROOT,text=True).splitlines()
 assert set(changed)<= {'README.md'},changed
 protected={'base_commit':subprocess.check_output(['git','rev-parse',BASE],cwd=ROOT,text=True).strip(),
            'existing_files_changed_other_than_readme':[],
